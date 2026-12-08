@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immanuel Lutheran Church · Oshkosh, WI</title>
+<meta name="description" content="Immanuel Lutheran Church (WELS) in Oshkosh, Wisconsin. Sunday worship at 9:00 AM, Bible class, dart ball and GriefShare. New in Oshkosh and looking for a church? You're welcome here.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Church","name":"Immanuel Lutheran Church","url":"https://immanuel-oshkosh.org/","telephone":"+1-920-233-1379","email":"office@immanuel-oshkosh.org",
+"address":{"@type":"PostalAddress","streetAddress":"338 N Eagle Street","addressLocality":"Oshkosh","addressRegion":"WI","postalCode":"54902","addressCountry":"US"},
+"description":"A WELS Lutheran church in Oshkosh, Wisconsin with traditional Sunday worship at 9:00 AM."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -130,6 +136,32 @@ svg{flex:none}
 .time .d{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .time b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.1;margin:4px 0 2px}
 .time span:last-child{color:var(--muted);font-size:.95rem}
+
+/* quick buttons: everything one click from the first page */
+.quick{background:var(--paper);padding:40px 0 8px}
+.quick h2{font-size:1.9rem;margin-bottom:16px}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qbtn{display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 18px;background:#fff;border:2px solid var(--line-2);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.08rem;line-height:1.2;text-align:left;width:100%}
+.qbtn:hover{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+.qbtn .qi{width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.qbtn .qi svg{width:26px;height:26px}
+.qbtn small{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-top:3px}
+.qbtn.hot{border-color:var(--teal)}
+
+/* photo gallery */
+.gal-sec{padding:72px 0;background:#fff;border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:240px 240px;gap:16px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 10px 26px rgba(40,30,10,.12)}
+.gallery .g-big{grid-row:span 2}
+.gallery .photo{position:absolute;inset:0}
+.gallery img{transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-weight:700;font-size:.95rem;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.sketch{margin:8px 0 0;background:#fff;border:1px solid var(--line);padding:14px 14px 10px;box-shadow:0 8px 20px rgba(40,30,10,.08)}
+.sketch .photo{aspect-ratio:352/180;background:#fff}
+.sketch .photo img{object-fit:contain}
+.sketch figcaption{text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem;margin-top:6px}
+.f-sketch{max-width:260px;margin-top:14px;filter:invert(1);mix-blend-mode:screen;opacity:.55}
 
 /* bulletin */
 .bul-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
@@ -298,6 +330,7 @@ details.qa>div{padding:0 4px 18px;color:var(--muted)}
   .s-nav .btn{margin:16px 0 0}
   .menu-btn{display:inline-flex}
   .mins{grid-template-columns:1fr 1fr}
+  .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .times-grid{grid-template-columns:1fr 1fr}
   .time:nth-child(3){border-left:0;padding-left:0}
   .time:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -320,6 +353,9 @@ details.qa>div{padding:0 4px 18px;color:var(--muted)}
   .dots{display:flex}
   .calbar{flex-direction:column;align-items:stretch}
   .people{grid-template-columns:1fr}
+  .gal-sec{padding:48px 0}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:230px 150px}
+  .gallery .g-big{grid-row:auto;grid-column:span 2}
   .fgrid{grid-template-columns:1fr}
   .brand img{height:36px}
   .s-util .tsl{display:none}
@@ -327,6 +363,9 @@ details.qa>div{padding:0 4px 18px;color:var(--muted)}
 }
 @container site (max-width: 480px){
   .mins{grid-template-columns:1fr}
+  .qgrid{gap:10px}
+  .qbtn{flex-direction:column;align-items:flex-start;gap:8px;min-height:120px;padding:14px;font-size:1rem}
+  .qbtn .qi{width:42px;height:42px}
   .times-grid{grid-template-columns:1fr}
   .time{border-left:0!important;padding:16px 0!important;border-bottom:1px solid var(--line)}
   .time:last-child{border-bottom:0}
@@ -527,9 +566,33 @@ const LOGO=BASE+'StPaulsWinneconne/Immanuel/Imm-Osh-Logo--1-.png';
 const PHOTOS={
   building:{name:'Church building',src:BASE+'2024/04/16/imm-osh-slider-image-1.png',alt:'Immanuel Lutheran Church building on Eagle Street'},
   sanctuary:{name:'Sanctuary',src:BASE+'StPaulsWinneconne/Immanuel/immanuel-website.png',alt:'Inside the sanctuary at Immanuel Lutheran Church'},
+  sketch:{name:'Church drawing',src:BASE+'StPaulsWinneconne/Immanuel/screen-shot-2023-12-19-at-7.45.00-pm.png',alt:'Pencil drawing of Immanuel Lutheran Church'},
   sunrise:{name:'Sunrise field',src:BASE+'2024/04/16/imm-osh-slider-image-2.png',alt:'Sunrise over a field of flowers'},
   bible:{name:'Bible study',src:BASE+'2023/12/20/bible_study_front_page.png',alt:'People reading the Bible together'},
 };
+/* Drawn stained glass window (built in, so it always shows). Replace with a photo of the real window when one is taken. */
+PHOTOS.glass={name:'Stained glass window',alt:'A stained glass church window with a gold cross',src:(()=>{
+  let s=7,r=()=>(s=s*16807%2147483647)/2147483647;
+  const cols=['#1f4e9c','#16397a','#2f6fc4','#a3162a','#c8323a','#d9a521','#e8c04a','#2d7a4b','#5b3a7a'];
+  let panes='';
+  for(let y=70;y<560;y+=44)for(let x=240;x<560;x+=40){
+    const c=(x>=360&&x<440&&y>=130&&y<500)||(y>=220&&y<280&&x>=300&&x<500)?'#f3d36b':cols[Math.floor(r()*cols.length)];
+    panes+=`<rect x="${x}" y="${y}" width="40" height="44" fill="${c}" opacity="${(.78+r()*.22).toFixed(2)}"/>`;}
+  const arch='M250 560V270Q250 125 400 78Q550 125 550 270V560Z';
+  const svgStr=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a423b"/><stop offset="1" stop-color="#2b2622"/></linearGradient>
+  <radialGradient id="g" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+  <clipPath id="a"><path d="${arch}"/></clipPath></defs>
+  <rect width="800" height="640" fill="url(#w)"/>
+  <path d="M222 600V268Q222 105 400 50Q578 105 578 268V600Z" fill="#8f8577"/>
+  <path d="M234 590V270Q234 115 400 64Q566 115 566 270V590Z" fill="#b9ad9b"/>
+  <g clip-path="url(#a)">${panes}
+  <g stroke="#1b1a19" stroke-width="5" fill="none">${Array.from({length:12},(_,i)=>`<path d="M${240+i*40} 60V570"/>`).join('')}${Array.from({length:12},(_,i)=>`<path d="M240 ${70+i*44}H560"/>`).join('')}</g>
+  <rect x="250" y="60" width="300" height="520" fill="url(#g)"/></g>
+  <path d="${arch}" fill="none" stroke="#1b1a19" stroke-width="9"/>
+  <rect x="214" y="560" width="372" height="26" fill="#a39886"/><rect x="200" y="586" width="400" height="54" fill="#7d7466"/>
+  </svg>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(svgStr);})()};
 const GRIEF_IMG=BASE+'StPaulsWinneconne/Immanuel/immanuel-website-1.png';
 const imgTag=(src,alt)=>`<div class="photo"><img src="${esc(src)}" alt="${esc(alt||'')}" loading="lazy" onerror="this.parentNode.classList.add('noimg')"></div>`;
 const logoTag=()=>`<img src="${LOGO}" alt="Immanuel Lutheran Church — Wisconsin Evangelical Lutheran Synod" onerror="this.parentNode.classList.add('noimg')"><span class="brand-txt">Immanuel Lutheran Church<small>Wisconsin Evangelical Lutheran Synod</small></span>`;
@@ -538,7 +601,8 @@ const CATS={worship:{label:'Worship',c:'#7b2433'},bible:{label:'Bible Study & Cl
 
 /* ============ Starting content ============ */
 function seed(){
-  return {v:2,
+  const ns=nextSunday(), ls=addDays(ns,-7);
+  return {v:3,
     settings:{phone:'(920) 233-1379',email:'office@immanuel-oshkosh.org',address:'338 N Eagle Street',cityState:'Oshkosh, WI 54902',worship:'Sundays at 9:00 AM',
       pastor:'Pastor John Dorn, Vacancy Pastor',pastorPhone:'920-231-2815',
       facebook:'https://www.facebook.com/watch/?v=1313633138793774',
@@ -546,13 +610,15 @@ function seed(){
       hours:'Monday|Closed\nTuesday|8 AM – Noon\nWednesday|8 AM – Noon\nThursday|8 AM – Noon\nFriday|Closed\nSaturday|Closed\nSunday|9 AM Worship'},
     front:{image:'building',upload:null,sign:'Come join us this Sunday.',ref:'"This is the day the Lord has made." Psalm 118:24',season:'Welcome to Immanuel',changedAt:iso(today())},
     bulletins:[
-      {id:'b1',date:'2026-11-15',postOn:'2026-11-12',title:'',communion:false,file:null,sample:true},
-      {id:'b2',date:'2026-11-22',postOn:'2026-11-19',title:'Last Sunday of the Church Year',communion:true,file:null,sample:true},
+      {id:'b0',date:iso(addDays(ls,-7)),postOn:iso(addDays(ls,-10)),title:'',communion:false,file:null,sample:true},
+      {id:'b1',date:iso(ls),postOn:iso(addDays(ls,-3)),title:'',communion:true,file:null,sample:true},
+      {id:'b2',date:iso(ns),postOn:iso(addDays(ns,-3)),title:'',communion:false,file:null,sample:true},
     ],
     announcements:[
       {id:'a1',title:'Bulletins are now online every Thursday',body:'Read this Sunday\'s bulletin right here on the website starting each Thursday — on your phone, tablet, or computer.',until:'',pin:true,sample:false},
       {id:'a2',title:'Tuesday Bible Study: the Book of Acts',body:'Adults meet Tuesday mornings at 9:30 in the fellowship hall. It\'s an informal, open discussion, and everyone is welcome.',until:'',pin:false,sample:false},
-      {id:'a3',title:'Thanksgiving Eve Worship',body:'Join us Wednesday, November 25 at 7:00 PM to give thanks together.',until:'2026-11-25',pin:false,sample:true},
+      {id:'a3',title:'Christmas Eve Worship',body:'Join us Thursday, December 24 at 7:00 PM as we celebrate the birth of our Savior. Bring family and friends.',until:'2026-12-24',pin:false,sample:true},
+      {id:'a4',title:'Dart ball season is on',body:'Our dart ball team plays weekly against other area churches. Come play or cheer us on. No experience needed.',until:'',pin:false,sample:true},
     ],
     events:[
       {id:'e1',title:'Sunday Worship',cat:'worship',date:'2026-11-01',start:'09:00',end:'10:00',repeat:'weekly',until:'',location:'Sanctuary',desc:'',highlight:false,sample:false},
@@ -560,7 +626,6 @@ function seed(){
       {id:'e3',title:'Tuesday Bible Study',cat:'bible',date:'2026-11-03',start:'09:30',end:'',repeat:'weekly',until:'',location:'Fellowship Hall',desc:'Studying the Book of Acts. Open discussion.',highlight:false,sample:false},
       {id:'e4',title:'Dart Ball',cat:'dartball',date:'2026-11-05',start:'19:00',end:'',repeat:'weekly',until:'',location:'',desc:'Come play or cheer on our team!',highlight:true,sample:true},
       {id:'e5',title:'GriefShare',cat:'griefshare',date:'2026-09-14',start:'18:00',end:'19:30',repeat:'weekly',until:'2026-12-07',location:'Porter Street lot, back door',desc:'',highlight:false,sample:true,linked:'grief'},
-      {id:'e6',title:'Thanksgiving Eve Worship',cat:'worship',date:'2026-11-25',start:'19:00',end:'',repeat:'none',until:'',location:'Sanctuary',desc:'',highlight:true,sample:true},
       {id:'e7',title:'Christmas Eve Worship',cat:'worship',date:'2026-12-24',start:'19:00',end:'',repeat:'none',until:'',location:'Sanctuary',desc:'',highlight:true,sample:true},
     ],
     groups:[
@@ -579,9 +644,9 @@ function seed(){
     log:[{who:'Rachin Adhikari',what:'Set up the new website',when:new Date(Date.now()-86400000).toISOString()}],
   };
 }
-const KEY='ilc-site-preview-v2';
+const KEY='ilc-site-preview-v3';
 let S; try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-if(!S||S.v!==2) S=seed();
+if(!S||S.v!==3) S=seed();
 const FILES={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){
   try{const lite=JSON.parse(JSON.stringify(S));lite.bulletins.forEach(b=>{b.file=null;});localStorage.setItem(KEY,JSON.stringify(lite));}catch(e2){}
@@ -667,6 +732,20 @@ function renderSite(){
       ${lines(s.times).slice(0,4).map(([d,tm,w])=>`<div class="time"><span class="d">${esc(d)}</span><b>${esc(tm||'')}</b><span>${esc(w||'')}</span></div>`).join('')}
     </div></section>
 
+    <section class="quick" aria-labelledby="qh"><div class="wrap">
+      <h2 id="qh">Find it fast</h2>
+      <div class="qgrid">
+        <a class="qbtn hot" href="#s-bulletin"><span class="qi">${I.doc}</span><span>This Sunday's Bulletin<small>Read or download</small></span></a>
+        <a class="qbtn" href="#s-cal"><span class="qi">${I.cal}</span><span>Calendar<small>Worship, classes, events</small></span></a>
+        <button type="button" class="qbtn" data-act="cal-filter" data-cat="dartball" data-scroll="1"><span class="qi">${I.target}</span><span>Dart Ball<small>Game schedule</small></span></button>
+        <a class="qbtn" href="#s-visit"><span class="qi">${I.heart}</span><span>New Here?<small>Plan your first visit</small></span></a>
+        <a class="qbtn" href="#s-groups"><span class="qi">${I.book}</span><span>Bible Class &amp; Groups<small>Find your place</small></span></a>
+        ${S.grief.show?`<a class="qbtn" href="#s-grief"><span class="qi">${I.people}</span><span>GriefShare<small>${esc(S.grief.session)}</small></span></a>`:''}
+        ${s.facebook?`<a class="qbtn" href="${esc(s.facebook)}" target="_blank" rel="noopener"><span class="qi">${I.fb}</span><span>Facebook<small>Photos &amp; updates</small></span></a>`:''}
+        <a class="qbtn" href="#s-contact"><span class="qi">${I.phone}</span><span>Call or Visit<small>${esc(s.phone)}</small></span></a>
+      </div>
+    </div></section>
+
     <section class="sec" id="s-bulletin"><div class="wrap">${bulletinHTML(cur)}</div></section>
 
     <section class="sec tint" id="s-events"><div class="wrap two">
@@ -687,9 +766,18 @@ function renderSite(){
 
     ${S.grief.show?griefHTML():''}
 
+    <section class="gal-sec"><div class="wrap">
+      <div class="sec-head center"><p class="eyebrow">Life at Immanuel</p><h2>A small church family that knows you by name</h2></div>
+      <div class="gallery">
+        <figure class="g-big">${imgTag(PHOTOS.sanctuary.src,PHOTOS.sanctuary.alt)}<figcaption>Our sanctuary on Eagle Street</figcaption></figure>
+        <figure>${imgTag(PHOTOS.bible.src,PHOTOS.bible.alt)}<figcaption>Tuesday Bible study</figcaption></figure>
+        <figure>${imgTag(PHOTOS.sunrise.src,PHOTOS.sunrise.alt)}<figcaption>God's good creation</figcaption></figure>
+      </div>
+    </div></section>
+
     <section class="sec tint" id="s-visit"><div class="wrap">
       <div class="visit">
-        <div class="photo">${''}<img src="${PHOTOS.sanctuary.src}" alt="${PHOTOS.sanctuary.alt}" loading="lazy" onerror="this.parentNode.classList.add('noimg')"></div>
+        ${imgTag(PHOTOS.building.src,PHOTOS.building.alt)}
         <div>
           <p class="eyebrow">Plan Your Visit</p><h2>Looking for a church home in Oshkosh?</h2>
           <p class="muted">We're a traditional, small church family, and we'd love to meet you. Here's what to expect on your first Sunday.</p>
@@ -720,6 +808,7 @@ function renderSite(){
       <div>
         <div class="verse-box"><p>"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</p><cite>John 3:16</cite></div>
         <details class="qa"><summary>What we believe</summary><div><ol class="beliefs"><li>There is one God: Father, Son, and Holy Spirit.</li><li>The whole Bible is God's inspired and error-free Word.</li><li>God created the entire world and all people.</li><li>All people are sinners and cannot save themselves.</li><li>Jesus lived a perfect life for us and died on the cross to pay for the sins of the whole world.</li><li>God raised Jesus from the dead.</li><li>Through faith in Jesus we are forgiven and have the sure hope of heaven.</li><li>Jesus will return and take all believers to live with Him forever.</li></ol></div></details>
+        <figure class="sketch" style="margin-top:22px">${imgTag(PHOTOS.sketch.src,PHOTOS.sketch.alt)}<figcaption>Immanuel Lutheran Church · ${esc(S.settings.address)}</figcaption></figure>
       </div>
     </div></section>
 
@@ -740,7 +829,7 @@ function renderSite(){
   </main>
   <footer class="s-footer"><div class="wrap">
     <div class="fgrid">
-      <div><p class="fname">Immanuel Lutheran Church</p><p>A traditional, small church family in Oshkosh, sharing God's love and forgiveness since 1920.</p></div>
+      <div><p class="fname">Immanuel Lutheran Church</p><p>A traditional, small church family in Oshkosh, sharing God's love and forgiveness since 1920.</p><img class="f-sketch" src="${PHOTOS.sketch.src}" alt="" loading="lazy" onerror="this.remove()"></div>
       <div><h4>Worship</h4><ul><li>${esc(s.worship)}</li><li>${esc(s.address)}</li><li>${esc(s.cityState)}</li></ul></div>
       <div><h4>Explore</h4><ul><li><a href="#s-bulletin">Weekly Bulletin</a></li><li><a href="#s-cal">Calendar</a></li><li><a href="#s-groups">Get Involved</a></li><li><a href="#s-visit">Plan a Visit</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="${telHref(s.phone)}">${esc(s.phone)}</a></li><li><a href="mailto:${esc(s.email)}">Email the office</a></li>${s.facebook?`<li><a href="${esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a></li>`:''}</ul></div>
@@ -928,7 +1017,7 @@ overview(){
   <div class="cards4">
     <div class="panel stat-card"><h3>Sunday's bulletin</h3><p class="big">${fmtDay(sun)}</p><span class="status ${bst.c}">${bst.t}</span>${b&&b.communion?`<span class="cat-dot" style="color:var(--wine)">${I.chalice.replace('<svg','<svg style="width:16px;height:16px"')} Communion Sunday</span>`:''}<button type="button" class="btn btn-primary btn-sm" data-act="nav" data-page="bulletins">${b?'Manage bulletin':'Upload bulletin'}</button></div>
     <div class="panel stat-card"><h3>Next 7 days</h3><p class="big">${wk.length} event${wk.length===1?'':'s'}</p><p class="hint" style="margin:0">${wk.slice(0,4).map(o=>`${o.on.toLocaleDateString('en-US',{weekday:'short'})} · ${esc(o.title)}`).join('<br>')||'Nothing scheduled'}</p><button type="button" class="btn btn-outline btn-sm" data-act="nav" data-page="events">Open calendar</button></div>
-    <div class="panel stat-card"><h3>Front page</h3><p class="big">${S.front.image==='upload'?'Your own photo':esc((PHOTOS[S.front.image]||PHOTOS.building).name)}</p><span class="status ${days>95?'st-wait':'st-ok'}">Changed ${days===0?'today':days+' days ago'}</span><p class="hint" style="margin:0">Next seasonal change: <b>${nx.n}</b>, ${nx.d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><button type="button" class="btn btn-outline btn-sm" data-act="nav" data-page="front">Change picture</button></div>
+    <div class="panel stat-card"><h3>Front page</h3><p class="big">${S.front.image==='upload'?'Your own photo':esc((PHOTOS[S.front.image]||PHOTOS.building).name)}</p><span class="status ${days>90?'st-wait':'st-ok'}">${days>90?'Time for a new picture':'Changed '+(days===0?'today':days+' days ago')}</span><p class="hint" style="margin:0">Next quarterly change: <b>${nx.n}</b>, ${nx.d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><button type="button" class="btn btn-outline btn-sm" data-act="nav" data-page="front">Change picture</button></div>
     <div class="panel stat-card"><h3>GriefShare</h3><p class="big">${esc(g.session)}</p><span class="status ${gs.state==='ended'?'st-bad':gs.state==='soon'?'st-wait':'st-ok'}">${gs.state==='ended'?'Ended — update dates':gs.state==='soon'?'Starts '+fmtShort(g.start):'Meeting now'}</span><button type="button" class="btn btn-outline btn-sm" data-act="nav" data-page="grief">Update dates</button></div>
   </div>
   <div class="panel"><h2>Recent changes</h2><ul class="log">${S.log.slice(0,8).map(l=>`<li><span class="avatar" style="width:34px;height:34px;font-size:.75rem">${initials(l.who)}</span><span><b>${esc(l.who)}</b> — ${esc(l.what)}<br><span class="when">${ago(l.when)}</span></span></li>`).join('')}</ul></div>
@@ -988,7 +1077,8 @@ front(){
   const f=S.front, nx=nextSeasonChange(), up=pendingUpload||f.upload;
   return `<div class="panel"><h2>Preview</h2><div id="mini">${heroHTML(f,true)}</div></div>
   <div class="panel"><h2>Change the front page</h2>
-  <p class="lead" style="font-size:1rem">Suggested: change the picture and message each season, about every 3 months. Next up: <b>${nx.n}</b> on ${nx.d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}.</p>
+  <p class="lead" style="font-size:1rem">Change the picture and message once a quarter, like the church sign out front. Next quarterly change: <b>${nx.n}</b> on ${nx.d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}.</p>
+  <p class="hint" style="margin:-6px 0 16px">Tip: take a photo of the stained glass window, Christmas decorations or a church event and upload it below.</p>
   <form data-form="front">
     <span class="flabel">Picture</span>
     <div class="pickers" role="radiogroup" aria-label="Picture">${Object.entries(PHOTOS).map(([k,p])=>`<label class="pick"><input type="radio" name="image" value="${k}" ${f.image===k?'checked':''}>${imgTag(p.src,'')}<span>${p.name}</span></label>`).join('')}
@@ -1017,7 +1107,7 @@ grief(){
 },
 groups(){
   const e=edit&&edit.type==='group'?S.groups.find(x=>x.id===edit.id):null;
-  const imgs={'':'Icon only',bible:'Bible study photo',sanctuary:'Sanctuary photo',building:'Church building photo',grief:'GriefShare photo'};
+  const imgs={'':'Icon only',glass:'Stained glass window',bible:'Bible study photo',sanctuary:'Sanctuary photo',building:'Church building photo',grief:'GriefShare photo'};
   return `<div class="panel"><h2>${e?'Edit group':'Add a group or activity'}</h2>
   <form data-form="group"><input type="hidden" name="id" value="${e?e.id:''}">
     <div class="grid2"><div class="field"><label for="f-gname">Name</label><input type="text" id="f-gname" name="name" value="${esc(e?.name||'')}" required placeholder="e.g. Ladies' Aid"></div>
@@ -1049,7 +1139,7 @@ settings(){
     <div class="grid2"><div class="field"><label for="f-sp">Office phone</label><input type="tel" id="f-sp" name="phone" value="${esc(s.phone)}"></div><div class="field"><label for="f-se">Email</label><input type="email" id="f-se" name="email" value="${esc(s.email)}"></div></div>
     <div class="grid2"><div class="field"><label for="f-sa">Street address</label><input type="text" id="f-sa" name="address" value="${esc(s.address)}"></div><div class="field"><label for="f-sc">City, state, ZIP</label><input type="text" id="f-sc" name="cityState" value="${esc(s.cityState)}"></div></div>
     <div class="grid2"><div class="field"><label for="f-spa">Pastor</label><input type="text" id="f-spa" name="pastor" value="${esc(s.pastor)}"></div><div class="field"><label for="f-spp">Pastor's phone</label><input type="tel" id="f-spp" name="pastorPhone" value="${esc(s.pastorPhone)}"></div></div>
-    <div class="grid2"><div class="field"><label for="f-sw">Worship time</label><input type="text" id="f-sw" name="worship" value="${esc(s.worship)}"></div><div class="field"><label for="f-sf">Facebook page link</label><input type="url" id="f-sf" name="facebook" value="${esc(s.facebook)}" placeholder="https://www.facebook.com/..."></div></div>
+    <div class="grid2"><div class="field"><label for="f-sw">Worship time</label><input type="text" id="f-sw" name="worship" value="${esc(s.worship)}"></div><div class="field"><label for="f-sf">Facebook page link</label><input type="url" id="f-sf" name="facebook" value="${esc(s.facebook)}" placeholder="https://www.facebook.com/..."><p class="hint">Paste the church's Facebook <b>page</b> link (not a single video or post). Leave empty to hide the Facebook button.</p></div></div>
     <div class="field"><label for="f-st">Times strip on the front page <span class="opt">(one per line: Day|Time|What — up to 4)</span></label><textarea id="f-st" name="times" rows="4">${esc(s.times)}</textarea></div>
     <div class="field"><label for="f-sh">Office hours <span class="opt">(one day per line: Day|Hours)</span></label><textarea id="f-sh" name="hours" rows="7">${esc(s.hours)}</textarea></div>
     <button type="submit" class="btn btn-primary">Save church info</button>
